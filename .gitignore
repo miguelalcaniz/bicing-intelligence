@@ -1,0 +1,21 @@
+# ARCHIVOS QUE NO DEBERÍAN SUBIRSE AL REPOSITORIO
+
+# Entorno virtual
+.venv/
+
+# Configuración local
+.vscode/
+.agents/
+.codex/
+
+# AWS y credenciales
+.aws/
+.env
+.env.*
+
+# Archivos generados por Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
