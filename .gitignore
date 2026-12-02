@@ -18,4 +18,15 @@ __pycache__/
 *.pyc
 
 # Jupyter
+/notebooks/
 .ipynb_checkpoints/
+
+# Archivos de datos temporales
+/data/temporal/
+
+# Cache
+__pycache__/
+*.py[cod]
+
+
+
