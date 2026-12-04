@@ -18,15 +18,9 @@ __pycache__/
 *.pyc
 
 # Jupyter
+<<<<<<< HEAD
 /notebooks/
 .ipynb_checkpoints/
 
 # Archivos de datos temporales
 /data/temporal/
-
-# Cache
-__pycache__/
-*.py[cod]
-
-
-
