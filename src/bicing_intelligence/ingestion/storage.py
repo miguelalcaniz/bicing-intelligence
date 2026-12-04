@@ -2,6 +2,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+
 def save_raw_snapshot(payload: dict, directory: Path) -> Path:
     """Save the raw JSON payload to a file in the specified directory."""
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
