@@ -1,10 +1,9 @@
+from datetime import UTC, datetime
+from unittest.mock import patch
+
 import pytest
 import requests
 
-from datetime import datetime, timezone
-from unittest.mock import patch
-
-from bicing_intelligence.station_model import StationStatus 
 from bicing_intelligence.ingestion.client import fetch_station_status
 from bicing_intelligence.ingestion.models import parse_station_status
 
@@ -114,11 +113,11 @@ def test_timestamp_conversion(sample_payload):
 
     expected = datetime.fromtimestamp(
         1796119200,
-        tz=timezone.utc
+        tz=UTC
     )
 
     assert stations[0].timestamp == expected
-    assert stations[0].timestamp.tzinfo == timezone.utc
+    assert stations[0].timestamp.tzinfo == UTC
 
 
 # 7. Fallo de conexión
