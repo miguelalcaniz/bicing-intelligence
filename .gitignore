@@ -26,7 +26,10 @@ __pycache__/
 /data/temporal/
 
 # Archivos de base de datos
-data/*.db
-data/*.db-journal
-data/*.db-wal
-data/*.db-shm
+data/processed/*.db
+data/processed/*.db-journal
+data/processed/*.db-wal
+data/processed/*.db-shm
+
+# Archivos de logs
+logs/
