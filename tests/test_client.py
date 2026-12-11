@@ -23,8 +23,8 @@ def sample_payload():
         }
     }
 
-# 1. Respuesta correcta
 
+# 1. Respuesta correcta
 def test_valid_response(sample_payload):
     stations = parse_station_status(sample_payload)
 
@@ -38,7 +38,6 @@ def test_valid_response(sample_payload):
 
 
 # 2. Varias estaciones
-
 def test_multiple_stations(sample_payload):
     sample_payload["data"]["stations"].append(
         {
@@ -63,7 +62,6 @@ def test_multiple_stations(sample_payload):
 
 
 # 3. Lista vacía
-
 def test_empty_stations(sample_payload):
     sample_payload["data"]["stations"] = []
 
@@ -73,7 +71,6 @@ def test_empty_stations(sample_payload):
 
 
 # 4. Campo obligatorio ausente
-
 @pytest.mark.parametrize(
     "field",
     [
@@ -91,7 +88,6 @@ def test_missing_required_field(sample_payload, field):
 
 
 # 5. Disponibilidad negativa
-
 @pytest.mark.parametrize(
     "field",
     [
@@ -107,29 +103,20 @@ def test_negative_availability(sample_payload, field):
 
 
 # 6. Conversión de fecha a UTC
-
 def test_timestamp_conversion(sample_payload):
     stations = parse_station_status(sample_payload)
 
-    expected = datetime.fromtimestamp(
-        1796119200,
-        tz=UTC
-    )
+    expected = datetime.fromtimestamp(1796119200, tz=UTC)
 
     assert stations[0].timestamp == expected
     assert stations[0].timestamp.tzinfo == UTC
 
 
 # 7. Fallo de conexión
-
 def test_connection_error():
     with patch("bicing_intelligence.ingestion.client.requests.get") as mock_get:
-
-        mock_get.side_effect = requests.ConnectionError(
-            "Connection failed"
-        )
+        mock_get.side_effect = requests.ConnectionError("Connection failed")
 
         with pytest.raises(requests.ConnectionError):
             fetch_station_status()
-
         mock_get.assert_called_once()
