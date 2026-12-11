@@ -31,7 +31,7 @@ def initialize_database(directory: Path) -> Path:
             """
         )
         conn.commit()
-    except sqlite3.Errorº as e:
+    except sqlite3.Error as e:
         print(f"Error initializing database: {e}")
         conn.rollback()
         raise
