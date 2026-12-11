@@ -25,6 +25,9 @@ __pycache__/
 # Archivos de datos temporales
 /data/temporal/
 
+# Archivos de datos sin procesar
+/data/raw/
+
 # Archivos de base de datos
 data/processed/*.db
 data/processed/*.db-journal

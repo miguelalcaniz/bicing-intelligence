@@ -32,9 +32,7 @@ def test_initialize_database(db_path):
     assert db_path.exists()
 
     with sqlite3.connect(db_path) as conn:
-        columns = conn.execute(
-            "PRAGMA table_info(station_status)"
-        ).fetchall()
+        columns = conn.execute("PRAGMA table_info(station_status)").fetchall()
 
     assert [column[1] for column in columns] == [
         "station_id",
@@ -86,9 +84,7 @@ def test_save_multiple_statuses(db_path, sample_status):
     save_station_statuses(db_path, statuses)
 
     with sqlite3.connect(db_path) as conn:
-        rows = conn.execute(
-            "SELECT station_id FROM station_status"
-        ).fetchall()
+        rows = conn.execute("SELECT station_id FROM station_status").fetchall()
 
     assert len(rows) == 3
     assert {row[0] for row in rows} == {"123", "456", "789"}
@@ -155,9 +151,7 @@ def test_save_empty_list(db_path):
     save_station_statuses(db_path, [])
 
     with sqlite3.connect(db_path) as conn:
-        count = conn.execute(
-            "SELECT COUNT(*) FROM station_status"
-        ).fetchone()[0]
+        count = conn.execute("SELECT COUNT(*) FROM station_status").fetchone()[0]
 
     assert count == 0
 
@@ -187,7 +181,8 @@ def test_persistence(db_path, sample_status):
             sample_status.timestamp.isoformat(),
         )
     ]
-    
+
+
 def test_update_collected_at(db_path, sample_status):
     """Check that duplicate observations update collected_at."""
     save_station_statuses(db_path, [sample_status])

@@ -13,10 +13,11 @@ def save_raw_snapshot(payload: dict, directory: Path) -> Path:
         json.dump(payload, f, indent=4)
     return filepath
 
+
 def initialize_database(directory: Path) -> Path:
     """Initialize the SQLite database and create the station_status table."""
     db_path = directory / "station_status.db"
-    conn = sqlite3.connect(db_path)    
+    conn = sqlite3.connect(db_path)
     try:
         conn.execute(
             """
@@ -39,27 +40,30 @@ def initialize_database(directory: Path) -> Path:
         conn.close()
     return db_path
 
+
 def save_station_statuses(db_path: Path, statuses: list):
     conn = sqlite3.connect(db_path)
     collected_at = datetime.now()
     rows = [
-    (
-        status.station_id,
-        status.bikes_available,
-        status.docks_available,
-        status.timestamp.isoformat(),
-        collected_at.isoformat(),
-    )
-    for status in statuses
+        (
+            status.station_id,
+            status.bikes_available,
+            status.docks_available,
+            status.timestamp.isoformat(),
+            collected_at.isoformat(),
+        )
+        for status in statuses
     ]
-    
+
     try:
         conn.executemany(
             """
             INSERT OR REPLACE INTO station_status (
                 station_id, bikes_available, docks_available, reported_at, collected_at
             ) VALUES (?, ?, ?, ?, ?);
-            """, rows)
+            """,
+            rows,
+        )
         conn.commit()
     finally:
         conn.close()

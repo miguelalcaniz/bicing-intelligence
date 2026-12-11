@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
 
 import pytest
+
 from bicing_intelligence.ingestion.models import StationStatus
 
 
