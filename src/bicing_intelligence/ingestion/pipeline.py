@@ -15,7 +15,7 @@ from bicing_intelligence.ingestion.storage import (
 logger = logging.getLogger(__name__)
 
 
-def run_ingestion() -> None:
+def run_ingestion(data_dir: Path = Path("data")) -> None:
     """Fetch the current station status from the Bicing API.
     Save the raw JSON payload to a file and store the parsed station
     statuses in a SQLite database."""
@@ -33,7 +33,7 @@ def run_ingestion() -> None:
 
     # 2. Save an unchanged copy of the raw response.
     try:
-        directory_raw = Path("data/raw") / now.strftime("%Y/%m/%d")
+        directory_raw = data_dir / "raw" / now.strftime("%Y/%m/%d")
         directory_raw.mkdir(parents=True, exist_ok=True)
 
         output_path = save_raw_snapshot(data_raw, directory_raw)
@@ -45,7 +45,7 @@ def run_ingestion() -> None:
     # 3. Parse, validate and save the processed station statuses.
     try:
         data = parse_station_status(data_raw)
-        directory_processed = Path("data/processed")
+        directory_processed = data_dir / "processed"
         db_path = initialize_database(directory_processed)
         save_station_statuses(db_path, data)
         logger.info("Station statuses saved successfully")
