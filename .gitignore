@@ -36,3 +36,6 @@ __pycache__/
 
 # Archivos de logs
 logs/
+
+# Generated reports
+/reports/**/*.json
