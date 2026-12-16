@@ -46,6 +46,7 @@ def run_ingestion(data_dir: Path = Path("data")) -> None:
     try:
         data = parse_station_status(data_raw)
         directory_processed = data_dir / "processed"
+        directory_processed.mkdir(parents=True, exist_ok=True)
         db_path = initialize_database(directory_processed)
         save_station_statuses(db_path, data)
         logger.info("Station statuses saved successfully")
