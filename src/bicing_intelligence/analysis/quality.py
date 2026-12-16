@@ -1,5 +1,14 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, UTC
 import pandas as pd
+
+def generate_quality_report(df: pd.DataFrame) -> dict:
+    return {
+        "generated_at": datetime.now(UTC).isoformat(),
+        "dataset_summary": _dataset_summary(df),
+        "data_quality": _data_quality(df),
+        "business_metrics": _business_metrics(df),
+        "temporal_continuity": _temporal_continuity(df),
+    }
 
 def _dataset_summary(df: pd.DataFrame) -> dict:
     return {
