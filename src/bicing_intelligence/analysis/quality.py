@@ -1,5 +1,7 @@
-from datetime import datetime, timezone, UTC
+from datetime import UTC, datetime
+
 import pandas as pd
+
 
 def generate_quality_report(df: pd.DataFrame) -> dict:
     return {
@@ -10,9 +12,10 @@ def generate_quality_report(df: pd.DataFrame) -> dict:
         "temporal_continuity": _temporal_continuity(df),
     }
 
+
 def _dataset_summary(df: pd.DataFrame) -> dict:
     return {
-        "total_rows": int(len(df)),
+        "total_rows": len(df),
         "unique_stations": int(df["station_id"].nunique()),
         "initial_timestamp": (
             df["reported_at"].min().isoformat()
@@ -26,6 +29,7 @@ def _dataset_summary(df: pd.DataFrame) -> dict:
         ),
     }
 
+
 def _data_quality(df: pd.DataFrame) -> dict:
     return {
         "null_per_column": df.isnull().sum().to_dict(),
@@ -35,23 +39,20 @@ def _data_quality(df: pd.DataFrame) -> dict:
         ),
     }
 
+
 def _business_metrics(df: pd.DataFrame) -> dict:
     bikes = df["bikes_available"].dropna()
 
     return {
         "average_bikes_available": (
-            round(float(bikes.mean()), 2)
-            if not bikes.empty else None
+            round(float(bikes.mean()), 2) if not bikes.empty else None
         ),
-        "median_bikes_available": (
-            float(bikes.median())
-            if not bikes.empty else None
-        ),
+        "median_bikes_available": (float(bikes.median()) if not bikes.empty else None),
         "pct_empty_observations": (
-            round(float(bikes.eq(0).mean() * 100), 2)
-            if not bikes.empty else None
+            round(float(bikes.eq(0).mean() * 100), 2) if not bikes.empty else None
         ),
     }
+
 
 def _temporal_continuity(df: pd.DataFrame) -> dict:
     df = df.sort_values(["station_id", "reported_at"])
@@ -65,12 +66,8 @@ def _temporal_continuity(df: pd.DataFrame) -> dict:
     )
 
     return {
-        "gap_maximum_min": (
-            round(float(gaps.max()), 2)
-            if not gaps.empty else None
-        ),
+        "gap_maximum_min": (round(float(gaps.max()), 2) if not gaps.empty else None),
         "gap_p95_min": (
-            round(float(gaps.quantile(0.95)), 2)
-            if not gaps.empty else None
+            round(float(gaps.quantile(0.95)), 2) if not gaps.empty else None
         ),
     }

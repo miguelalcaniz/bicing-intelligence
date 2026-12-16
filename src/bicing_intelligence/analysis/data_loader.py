@@ -1,8 +1,10 @@
 import os
 import sqlite3
-import pandas as pd
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
+
+import pandas as pd
+
 
 def load_station_status(
     db_path: str | Path,
@@ -27,13 +29,13 @@ def load_station_status(
         and pd.to_datetime(start, utc=True) > pd.to_datetime(end, utc=True)
     ):
         raise ValueError("Start must be before or equal to end.")
-    
+
     # Check if the database file exists
     if not os.path.exists(db_path):
         raise FileNotFoundError(f"The database file {db_path} does not exist.")
 
     # Connect to the SQLite database in read-only mode
-    conn = sqlite3.connect(f'file:{db_path}?mode=ro', uri=True)
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
 
     try:
         query = "SELECT * FROM station_status"

@@ -16,14 +16,14 @@ def api_response():
                     "station_id": "station1",
                     "num_bikes_available": 0,
                     "num_docks_available": 19,
-                    "last_reported": 1796377403
+                    "last_reported": 1796377403,
                 },
                 {
                     "station_id": "station2",
                     "num_bikes_available": 8,
                     "num_docks_available": 27,
-                    "last_reported": 1796377403
-                }
+                    "last_reported": 1796377403,
+                },
             ]
         }
     }
@@ -57,6 +57,3 @@ def test_ingestion_pipeline(tmp_path, monkeypatch, api_response):
         ("station1", 0, 19, "2026-12-04T09:43:23+00:00"),
         ("station2", 8, 27, "2026-12-04T09:43:23+00:00"),
     ]
-
-
-
