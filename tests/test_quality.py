@@ -1,4 +1,3 @@
-import json
 from datetime import UTC, datetime
 
 import pandas as pd
@@ -15,27 +14,29 @@ from bicing_intelligence.analysis.quality import (
 
 @pytest.fixture
 def df():
-    return pd.DataFrame({
-        "station_id": ["1", "1", "1"],
-        "reported_at": pd.to_datetime(
-            [
-                "2026-12-10 10:00",
-                "2026-12-10 10:05",
-                "2026-12-10 10:30",
-            ],
-            utc=True,
-        ),
-        "collected_at": pd.to_datetime(
-            [
-                "2026-12-10 10:00",
-                "2026-12-10 10:05",
-                "2026-12-10 10:30",
-            ],
-            utc=True,
-        ),
-        "bikes_available": [5, 4, 3],
-        "docks_available": [10, 11, 12],
-    })
+    return pd.DataFrame(
+        {
+            "station_id": ["1", "1", "1"],
+            "reported_at": pd.to_datetime(
+                [
+                    "2026-12-10 10:00",
+                    "2026-12-10 10:05",
+                    "2026-12-10 10:30",
+                ],
+                utc=True,
+            ),
+            "collected_at": pd.to_datetime(
+                [
+                    "2026-12-10 10:00",
+                    "2026-12-10 10:05",
+                    "2026-12-10 10:30",
+                ],
+                utc=True,
+            ),
+            "bikes_available": [5, 4, 3],
+            "docks_available": [10, 11, 12],
+        }
+    )
 
 
 # DATASET SUMMARY
@@ -188,4 +189,3 @@ def test_generate_quality_report(df):
     generated_at = datetime.fromisoformat(report["generated_at"])
 
     assert generated_at.tzinfo == UTC
-

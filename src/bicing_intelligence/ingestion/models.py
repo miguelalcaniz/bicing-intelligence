@@ -1,6 +1,9 @@
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
+import pandas as pd
+from pathlib import Path
+
 
 @dataclass
 class StationStatus:
@@ -44,3 +47,49 @@ def parse_station_status(data: dict) -> list[StationStatus]:
         )
         for item in data["data"]["stations"]
     ]
+
+def parse_station_status_historic(csv_path: Path) -> list[tuple]:
+    """Parse the historic station status payload into a list of StationStatus objects."""
+    df_historical = pd.read_csv(csv_path)
+    for source, target in [
+        ("last_reported", "reported_at"),
+        ("last_updated", "updated_at"),
+    ]:
+        timestamps = pd.to_datetime(df_historical[source], unit="s", utc=True)
+        df_historical[target] = timestamps.map(lambda ts: ts.isoformat())
+    return list(
+        df_historical[
+            [
+                "station_id",
+                "num_bikes_available",
+                "num_docks_available",
+                "reported_at",
+                "updated_at",
+            ]
+        ].itertuples(index=False, name=None)
+    )
+
+
+
+def parse_station_info(data_raw: dict) -> list[tuple]:
+    
+    df = pd.DataFrame(data_raw["network"]["stations"])
+    df["bicing_id"] = df["extra"].map(lambda extra: int(extra["uid"]))
+    station_info = df.rename(
+        columns={
+            "id": "citybikes_id",
+            "name": "address",
+        }
+    )
+
+    return list(
+        station_info[
+            [
+                "citybikes_id",
+                "bicing_id",
+                "address",
+                "latitude",
+                "longitude",
+            ]
+        ].itertuples(index=False, name=None)
+    )

@@ -18,7 +18,7 @@ __pycache__/
 *.pyc
 
 # Jupyter
-/notebooks/
+/notebooks/sandbox
 .ipynb_checkpoints/
 
 # Archivos de datos temporales
@@ -29,6 +29,7 @@ __pycache__/
 !/data/raw/.gitkeep
 
 # Archivos de base de datos
+/data/processed/
 /data/processed/*.db
 /data/processed/*.db-journal
 /data/processed/*.db-wal
