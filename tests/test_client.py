@@ -1,10 +1,17 @@
 from datetime import UTC, datetime
-from unittest.mock import patch
+from io import BytesIO
+from pathlib import Path
+from unittest.mock import MagicMock, call, patch
 
+import py7zr
 import pytest
 import requests
 
-from bicing_intelligence.ingestion.client import fetch_station_status
+from bicing_intelligence.ingestion.client import (
+    HISTORICAL_RESOURCE_URL,
+    fetch_station_status,
+    fetch_statios_status_historic,
+)
 from bicing_intelligence.ingestion.models import parse_station_status
 
 
@@ -120,3 +127,58 @@ def test_connection_error():
         with pytest.raises(requests.ConnectionError):
             fetch_station_status()
         mock_get.assert_called_once()
+
+
+HISTORICAL_DOWNLOAD_URL = "https://example.test/stations.7z"
+HISTORICAL_CSV_CONTENT = b"station_id\n123\n"
+
+
+@pytest.fixture
+def historical_download(tmp_path, monkeypatch, request):
+    monkeypatch.chdir(tmp_path)
+    archive_buffer = BytesIO()
+    with py7zr.SevenZipFile(archive_buffer, mode="w") as archive:
+        archive.writestr(b"Historical station status", "readme.txt")
+        for name in request.param:
+            archive.writestr(HISTORICAL_CSV_CONTENT, name)
+
+    metadata_response = MagicMock()
+    metadata_response.json.return_value = {"result": {"url": HISTORICAL_DOWNLOAD_URL}}
+    download = MagicMock()
+    archive_bytes = archive_buffer.getvalue()
+    download.__enter__.return_value.iter_content.return_value = [
+        archive_bytes[:10],
+        archive_bytes[10:],
+    ]
+    with patch(
+        "bicing_intelligence.ingestion.client.requests.get",
+        side_effect=[metadata_response, download],
+    ) as mock_get:
+        yield mock_get
+
+
+@pytest.mark.parametrize("historical_download", [("stations.CSV",)], indirect=True)
+def test_fetch_historical_status_extracts_single_csv(historical_download):
+    csv_path = fetch_statios_status_historic("historical-resource")
+    output_dir = Path("data/raw/historical")
+
+    assert csv_path == output_dir / "stations.CSV"
+    assert csv_path.read_bytes() == HISTORICAL_CSV_CONTENT
+    assert not (output_dir / "stations.7z").exists()
+    assert historical_download.call_args_list == [
+        call(HISTORICAL_RESOURCE_URL, params={"id": "historical-resource"}, timeout=60),
+        call(HISTORICAL_DOWNLOAD_URL, stream=True, timeout=120),
+    ]
+
+
+@pytest.mark.parametrize(
+    "historical_download",
+    [(), ("first.csv", "second.csv")],
+    ids=["no-csv", "multiple-csvs"],
+    indirect=True,
+)
+def test_fetch_historical_status_rejects_archive_without_exactly_one_csv(
+    historical_download,
+):
+    with pytest.raises(ValueError, match="Se esperaba un único CSV"):
+        fetch_statios_status_historic("historical-resource")
