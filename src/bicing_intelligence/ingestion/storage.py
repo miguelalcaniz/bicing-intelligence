@@ -46,8 +46,8 @@ def initialize_database(directory: Path, table_name: str = "station_status") -> 
 
 def initialize_historic_database(directory: Path, table_name: str) -> Path:
     """Initialize the SQLite historic database and create the station_status table.
-        table_name = station_status_YYYY_MM  e.g. station_status_2026_11
-        We need another function for the historic data because station_id is INT
+    table_name = station_status_YYYY_MM  e.g. station_status_2026_11
+    We need another function for the historic data because station_id is INT
     """
     db_path = directory / f"{table_name}.db"
     conn = sqlite3.connect(db_path)
@@ -129,7 +129,9 @@ def save_station_statuses(db_path: Path, statuses: list):
         conn.close()
 
 
-def save_station_status_historic(db_path: Path, station_status: list[tuple], table_name: str) -> None:
+def save_station_status_historic(
+    db_path: Path, station_status: list[tuple], table_name: str
+) -> None:
     conn = sqlite3.connect(db_path)
 
     try:
@@ -148,7 +150,6 @@ def save_station_status_historic(db_path: Path, station_status: list[tuple], tab
         raise
     finally:
         conn.close()
-
 
 
 def save_station_mapping(db_path: Path, station_info: list[tuple]) -> None:

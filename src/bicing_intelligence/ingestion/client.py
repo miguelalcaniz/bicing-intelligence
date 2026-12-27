@@ -8,9 +8,7 @@ LOGGER = logging.getLogger(__name__)
 
 STATION_STATUS_URL = "https://api.citybik.es/gbfs/2/bicing/station_status.json"
 
-STATION_INFO_URL = (
-    "https://api.citybik.es/v2/networks/bicing"
-)
+STATION_INFO_URL = "https://api.citybik.es/v2/networks/bicing"
 
 HISTORICAL_RESOURCE_URL = (
     "https://opendata-ajuntament.barcelona.cat/data/api/3/action/resource_show"
@@ -52,8 +50,7 @@ def fetch_statios_status_historic(resource_id: str) -> Path:
 
     with py7zr.SevenZipFile(archive_path, mode="r") as archive:
         csv_members = [
-            name for name in archive.getnames()
-            if Path(name).suffix.lower() == ".csv"
+            name for name in archive.getnames() if Path(name).suffix.lower() == ".csv"
         ]
         if len(csv_members) != 1:
             raise ValueError(f"Se esperaba un único CSV en el .7z: {csv_members}")

@@ -6,7 +6,7 @@ from bicing_intelligence.ingestion.pipeline import run_ingestion_historic
 
 # Example HTTP: https://opendata-ajuntament.barcelona.cat/data/es/dataset/
 # estat-estacions-bicing/resource/e0e3ba71-2415-4a34-bf85-3a2acca2c72c
-# Example RESOURCE_ID = "e0e3ba71-2415-4a34-bf85-3a2acca2c72c" 
+# Example RESOURCE_ID = "e0e3ba71-2415-4a34-bf85-3a2acca2c72c"
 
 RESOURCE_ID = "e0e3ba71-2415-4a34-bf85-3a2acca2c72c"
 filename = "station_status_2026_11"

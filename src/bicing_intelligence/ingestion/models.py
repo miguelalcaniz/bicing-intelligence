@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pandas as pd
-from pathlib import Path
 
 
 @dataclass
@@ -48,6 +48,7 @@ def parse_station_status(data: dict) -> list[StationStatus]:
         for item in data["data"]["stations"]
     ]
 
+
 def parse_station_status_historic(csv_path: Path) -> list[tuple]:
     """Parse the historic station status payload into a list of StationStatus objects."""
     df_historical = pd.read_csv(csv_path)
@@ -70,9 +71,8 @@ def parse_station_status_historic(csv_path: Path) -> list[tuple]:
     )
 
 
-
 def parse_station_info(data_raw: dict) -> list[tuple]:
-    
+
     df = pd.DataFrame(data_raw["network"]["stations"])
     df["bicing_id"] = df["extra"].map(lambda extra: int(extra["uid"]))
     station_info = df.rename(
