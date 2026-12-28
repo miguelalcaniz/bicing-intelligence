@@ -1,6 +1,6 @@
 import logging
 
-from bicing_intelligence.ingestion.pipeline import run_ingestion
+from bicing_intelligence.ingestion import run_ingestion
 
 
 def main() -> None:

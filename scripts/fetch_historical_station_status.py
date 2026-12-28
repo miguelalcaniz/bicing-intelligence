@@ -1,6 +1,6 @@
 import logging
 
-from bicing_intelligence.ingestion.pipeline import run_ingestion_historic
+from bicing_intelligence.ingestion import run_ingestion_historic
 
 # Set the resource ID and database name for the month to import.
 

@@ -4,17 +4,17 @@ from pathlib import Path
 
 import requests
 
-from bicing_intelligence.ingestion.client import (
+from .client import (
     fetch_station_information,
     fetch_station_status,
     fetch_statios_status_historic,
 )
-from bicing_intelligence.ingestion.models import (
+from .models import (
     parse_station_info,
     parse_station_status,
     parse_station_status_historic,
 )
-from bicing_intelligence.ingestion.storage import (
+from .storage import (
     initialize_database,
     initialize_historic_database,
     initialize_station_info_database,

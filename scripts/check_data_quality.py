@@ -3,8 +3,7 @@ import logging
 from datetime import UTC, datetime
 from pathlib import Path
 
-from bicing_intelligence.analysis.data_loader import load_station_status
-from bicing_intelligence.analysis.quality import generate_quality_report
+from bicing_intelligence.analysis import generate_quality_report, load_station_status
 
 
 def main() -> None:
